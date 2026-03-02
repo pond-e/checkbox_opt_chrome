@@ -1,0 +1,89 @@
+/* ============================================================
+   Checkbox Protector — 確認UI スタイル
+   すべてのセレクタに cbp- プレフィックスを付けてスコープを限定する
+   ============================================================ */
+
+.cbp-ui {
+  position: fixed;
+  z-index: 2147483647;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  min-width: 210px;
+  max-width: 280px;
+  /* 初期は非表示（positionNear が計測後に visible に変更する） */
+  visibility: hidden;
+  animation: cbp-in 0.15s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes cbp-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.cbp-msg {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: #222222;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---- ボタン ---- */
+.cbp-btns {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cbp-btns button {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.1s;
+  font-family: inherit;
+}
+
+.cbp-btns button:hover  { filter: brightness(0.90); }
+.cbp-btns button:active { filter: brightness(0.80); }
+
+.cbp-ok { background: #27ae60; color: #ffffff; }
+.cbp-ng { background: #e74c3c; color: #ffffff; }
+
+/* ---- カウントダウンバー ---- */
+.cbp-bar {
+  height: 3px;
+  background: #eeeeee;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.cbp-bar-fill {
+  height: 100%;
+  width: 100%;          /* JS が transition で 0% まで縮める */
+  background: #f39c12;
+  border-radius: 2px;
+}
+
+/* ---- タイマーテキスト ---- */
+.cbp-timer {
+  margin: 0;
+  font-size: 11px;
+  color: #aaaaaa;
+  text-align: center;
+}
+
+/* ---- 対象チェックボックスのハイライト ---- */
+.cbp-target {
+  outline: 2px solid #f39c12 !important;
+  outline-offset: 3px !important;
+}

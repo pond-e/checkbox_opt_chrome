@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Checkbox Protector",
+  "version": "1.0.0",
+  "description": "チェックボックスの誤操作を防ぎます",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Checkbox Protector"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

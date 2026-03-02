@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 240px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      color: #333;
+      background: #f7f7f7;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    header h1 { font-size: 14px; font-weight: 700; color: #222; }
+
+    .site {
+      font-size: 11px;
+      color: #aaa;
+      margin-bottom: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 8px; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 2px solid #e8e8e8;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+      user-select: none;
+    }
+    .option:hover { border-color: #bbb; }
+    .option.active {
+      border-color: #3498db;
+      background: #eaf4fb;
+    }
+
+    .option-icon { font-size: 22px; width: 28px; text-align: center; flex-shrink: 0; }
+
+    .option-label { font-size: 13px; font-weight: 600; color: #333; }
+    .option-desc  { font-size: 11px; color: #999; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span style="font-size:18px">🛡️</span>
+    <h1>Checkbox Protector</h1>
+  </header>
+  <div class="site" id="site"></div>
+
+  <div class="options">
+    <div class="option" data-mode="off">
+      <div class="option-icon">⬜</div>
+      <div>
+        <div class="option-label">オフ</div>
+        <div class="option-desc">通常の動作</div>
+      </div>
+    </div>
+
+    <div class="option" data-mode="confirm">
+      <div class="option-icon">⚠️</div>
+      <div>
+        <div class="option-label">確認モード</div>
+        <div class="option-desc">変更前に確認 / 3秒で自動キャンセル</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
